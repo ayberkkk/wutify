@@ -1,6 +1,5 @@
 # wutify
 
-> wutify is a home for independent products and experiments. Tagline: "What if we built it?" Every project starts with that question and ships on its own wutify.com subdomain.
+> wutify is a personal workshop of independent tools — small, sharp products built to solve real problems.
 
-- Main site: https://wutify.com/
-- Projects live on subdomains of wutify.com (e.g. https://project.wutify.com/).
+Main site: https://wutify.com/
