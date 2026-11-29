@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>wutify — UX/UI Design Studio · What if we built it?</title>
+  <meta name="description" content="wutify is an independent UX/UI design studio. We turn “what if?” ideas into real products — interface design, user experience, prototypes and web apps. Explore our projects on wutify.com.">
+  <meta name="keywords" content="wutify, UX design, UI design, user experience, user interface, product design, web design, prototyping, design studio">
+  <meta name="author" content="wutify">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://wutify.com/">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="wutify">
+  <meta property="og:title" content="wutify — What if we built it?">
+  <meta property="og:description" content="Independent UX/UI design studio turning “what if?” ideas into real products.">
+  <meta property="og:url" content="https://wutify.com/">
+  <meta property="og:image" content="https://wutify.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="wutify. What if we built it?">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="wutify — What if we built it?">
+  <meta name="twitter:description" content="Independent UX/UI design studio turning “what if?” ideas into real products.">
+  <meta name="twitter:image" content="https://wutify.com/og-image.png">
+
+  <!-- Icons & manifest -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Instrument+Serif:ital@1&display=swap">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://wutify.com/#organization",
+        "name": "wutify",
+        "url": "https://wutify.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://wutify.com/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "slogan": "What if we built it?",
+        "description": "Independent UX/UI design studio turning “what if?” ideas into real products.",
+        "knowsAbout": ["UX design", "UI design", "Product design", "Prototyping", "Web development"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://wutify.com/#website",
+        "url": "https://wutify.com/",
+        "name": "wutify",
+        "alternateName": "wutify.com",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://wutify.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://wutify.com/#webpage",
+        "url": "https://wutify.com/",
+        "name": "wutify — UX/UI Design Studio · What if we built it?",
+        "isPartOf": { "@id": "https://wutify.com/#website" },
+        "about": { "@id": "https://wutify.com/#organization" },
+        "primaryImageOfPage": "https://wutify.com/og-image.png",
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --fg: #f4f3ef;
+      --muted: #8a8984;
+      --line: #222224;
+      --accent: #ff5b2e;
+      --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --serif: "Instrument Serif", ui-serif, Georgia, serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f4f3ef; --fg: #0b0b0c; --muted: #6b6a66; --line: #dcdad4; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+
+    header, footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-block: 28px;
+      font-size: 13px; letter-spacing: .04em; color: var(--muted);
+    }
+    header .mark { color: var(--fg); font-weight: 800; letter-spacing: -.02em; font-size: 16px; }
+    .dot { color: var(--accent); }
+
+    main { display: flex; flex-direction: column; justify-content: center; padding-block: 6vh; }
+
+    h1 {
+      margin: 0;
+      font-weight: 800;
+      font-size: clamp(72px, 17vw, 232px);
+      line-height: .86;
+      letter-spacing: -.04em;
+    }
+    h1 .dot { display: inline-block; animation: blink 2.4s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    .tagline {
+      margin: clamp(16px, 2.5vw, 28px) 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(30px, 5.2vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -.01em;
+    }
+
+    .intro {
+      margin: clamp(28px, 5vw, 56px) 0 0;
+      max-width: 46ch;
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .intro strong { color: var(--fg); font-weight: 600; }
+
+    .projects {
+      margin-top: clamp(40px, 7vw, 88px);
+      border-top: 1px solid var(--line);
+    }
+    .projects h2 {
+      margin: 0; padding: 18px 0 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    }
+    .projects ul { list-style: none; margin: 0; padding: 0; }
+    .projects li { border-bottom: 1px solid var(--line); }
+    .projects a, .projects .soon {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      padding: 16px 0;
+      font-size: clamp(17px, 2vw, 22px); font-weight: 600; letter-spacing: -.01em;
+    }
+    .projects a span:last-child, .projects .soon span:last-child { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+    .projects a:hover span:first-child { color: var(--accent); }
+    .projects .soon { color: var(--muted); }
+
+    footer a:hover { color: var(--fg); }
+
+    @media (prefers-reduced-motion: reduce) { h1 .dot { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="mark" href="/" aria-label="wutify home">wutify<span class="dot">.</span></a>
+    <span>UX / UI Design Studio</span>
+  </header>
+
+  <main class="wrap" id="main">
+    <h1>wutify<span class="dot" aria-hidden="true">.</span></h1>
+    <p class="tagline">What if we built it?</p>
+
+    <p class="intro">
+      <strong>wutify</strong> is an independent UX/UI design studio. We take “what if?” ideas and turn them
+      into real, usable products — from user research and interface design to prototypes and shipped web apps.
+    </p>
+
+    <section class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul>
+        <!-- Add a project: <li><a href="https://name.wutify.com/"><span>Project name</span><span>name.wutify.com</span></a></li> -->
+        <li><div class="soon"><span>New experiments landing soon</span><span>*.wutify.com</span></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>&copy; <span id="y">2026</span> wutify</span>
+    <a href="https://wutify.com/">wutify.com</a>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
