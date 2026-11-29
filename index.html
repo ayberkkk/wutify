@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://wutify.com/">
   <meta name="theme-color" content="#0b0b0c">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -88,14 +88,11 @@
     :root {
       --bg: #0b0b0c;
       --fg: #f4f3ef;
-      --muted: #8a8984;
-      --line: #222224;
+      --muted: #a8a59e;
+      --line: rgba(255,255,255,.12);
       --accent: #ff5b2e;
       --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --serif: "Instrument Serif", ui-serif, Georgia, serif;
-    }
-    @media (prefers-color-scheme: light) {
-      :root { --bg: #f4f3ef; --fg: #0b0b0c; --muted: #6b6a66; --line: #dcdad4; }
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -104,7 +101,8 @@
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
-      grid-template-rows: auto 1fr auto;
+      grid-template-rows: auto 1fr auto auto;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--fg);
       font-family: var(--sans);
@@ -170,31 +168,82 @@
       padding: 16px 0;
       font-size: clamp(17px, 2vw, 22px); font-weight: 600; letter-spacing: -.01em;
     }
-    .projects a span:last-child, .projects .soon span:last-child { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+    .projects a span:last-child, .projects .soon span:last-child { font-size: 13px; font-weight: 400; color: rgba(244,243,239,.75); letter-spacing: .02em; }
     .projects a:hover span:first-child { color: var(--accent); }
     .projects .soon { color: var(--muted); }
 
     footer a:hover { color: var(--fg); }
 
-    @media (prefers-reduced-motion: reduce) { h1 .dot { animation: none; } }
+    /* ── animated background (seamless loop) ── */
+    #bg {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -2; pointer-events: none;
+      filter: blur(48px) saturate(1.15);
+      transform: scale(1.2);
+    }
+    .vignette {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(120% 90% at 15% 40%, rgba(11,11,12,.82) 0%, rgba(11,11,12,.35) 45%, transparent 70%),
+        linear-gradient(to bottom, rgba(11,11,12,.55), transparent 25%, transparent 75%, rgba(11,11,12,.7));
+    }
+    .grain {
+      position: fixed; inset: -100px; z-index: -1; pointer-events: none;
+      opacity: .14; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain .8s steps(5) infinite;
+    }
+    @keyframes grain {
+      0% { transform: translate(0,0); } 20% { transform: translate(-30px,20px); }
+      40% { transform: translate(25px,-35px); } 60% { transform: translate(-15px,40px); }
+      80% { transform: translate(35px,10px); } 100% { transform: translate(0,0); }
+    }
+
+    /* ── entrance ── */
+    .rise { opacity: 0; transform: translateY(28px); animation: rise 1s cubic-bezier(.2,.7,.1,1) forwards; }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .35s; } .d3 { animation-delay: .55s; } .d4 { animation-delay: .75s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* ── marquee band ── */
+    .band {
+      border-block: 1px solid var(--line);
+      overflow: hidden; white-space: nowrap;
+      padding-block: 14px;
+      font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .band-track { display: inline-flex; animation: marquee 28s linear infinite; }
+    .band-track span { padding-right: 2.2em; }
+    .band-track i { font-style: normal; color: var(--accent); padding-right: 2.2em; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1 .dot, .grain, .band-track { animation: none; }
+      .rise { animation: none; opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <header class="wrap">
     <a class="mark" href="/" aria-label="wutify home">wutify<span class="dot">.</span></a>
     <span>UX / UI Design Studio</span>
   </header>
 
   <main class="wrap" id="main">
-    <h1>wutify<span class="dot" aria-hidden="true">.</span></h1>
-    <p class="tagline">What if we built it?</p>
+    <h1 class="rise d1">wutify<span class="dot" aria-hidden="true">.</span></h1>
+    <p class="tagline rise d2">What if we built it?</p>
 
-    <p class="intro">
+    <p class="intro rise d3">
       <strong>wutify</strong> is an independent UX/UI design studio. We take “what if?” ideas and turn them
       into real, usable products — from user research and interface design to prototypes and shipped web apps.
     </p>
 
-    <section class="projects" aria-labelledby="projects-title">
+    <section class="projects rise d4" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <ul>
         <!-- Add a project: <li><a href="https://name.wutify.com/"><span>Project name</span><span>name.wutify.com</span></a></li> -->
@@ -203,11 +252,60 @@
     </section>
   </main>
 
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span>What if we built it?</span><i>✺</i><span>UX Design</span><i>✺</i><span>UI Design</span><i>✺</i><span>Prototyping</span><i>✺</i><span>Product Thinking</span><i>✺</i>
+      <span>What if we built it?</span><i>✺</i><span>UX Design</span><i>✺</i><span>UI Design</span><i>✺</i><span>Prototyping</span><i>✺</i><span>Product Thinking</span><i>✺</i>
+    </div>
+  </div>
+
   <footer class="wrap">
     <span>&copy; <span id="y">2026</span> wutify</span>
     <a href="https://wutify.com/">wutify.com</a>
   </footer>
 
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Orange "lava" background — a seamless 24s loop, like a looping video, but ~2KB instead of MBs.
+    (function () {
+      var c = document.getElementById('bg'), ctx = c.getContext('2d');
+      var LOOP = 24000, SCALE = 8, w, h;
+      // [color, radius (×min side), x-amp, y-amp, x-freq, y-freq, phase, centerX, centerY]
+      var blobs = [
+        ['255,91,46',  .55, .30, .22, 1, 2, 0.0, .72, .45],
+        ['255,120,50', .40, .25, .30, 2, 1, 1.7, .60, .65],
+        ['255,61,31',  .45, .20, .25, 1, 1, 3.1, .85, .30],
+        ['255,110,40',.22, .30, .20, 3, 2, 4.4, .65, .55],
+        ['140,30,8',   .60, .25, .20, 1, 3, 2.2, .40, .80]
+      ];
+      function size() {
+        w = c.width = Math.ceil(innerWidth / SCALE);
+        h = c.height = Math.ceil(innerHeight / SCALE);
+      }
+      function draw(t) {
+        var p = (t % LOOP) / LOOP * Math.PI * 2, m = Math.min(w, h) * 1.6;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#0b0b0c';
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < blobs.length; i++) {
+          var b = blobs[i];
+          var x = (b[7] + b[2] * Math.sin(b[4] * p + b[6])) * w;
+          var y = (b[8] + b[3] * Math.cos(b[5] * p + b[6])) * h;
+          var r = b[1] * m * (1 + .12 * Math.sin(2 * p + i));
+          var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, 'rgba(' + b[0] + ',.55)');
+          g.addColorStop(1, 'rgba(' + b[0] + ',0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+      size();
+      addEventListener('resize', size);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(0); addEventListener('resize', function(){ draw(0); }); return; }
+      (function loop(t) { draw(t); requestAnimationFrame(loop); })(0);
+    })();
+  </script>
 </body>
 </html>
