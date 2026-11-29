@@ -184,7 +184,7 @@
     .vignette {
       position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background:
-        radial-gradient(120% 90% at 15% 40%, rgba(11,11,12,.82) 0%, rgba(11,11,12,.35) 45%, transparent 70%),
+        radial-gradient(110% 90% at 25% 35%, rgba(11,11,12,.95) 0%, rgba(11,11,12,.6) 45%, transparent 75%),
         linear-gradient(to bottom, rgba(11,11,12,.55), transparent 25%, transparent 75%, rgba(11,11,12,.7));
     }
     .grain {
@@ -230,9 +230,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="wrap">
-    <a class="mark" href="/" aria-label="wutify home">wutify<span class="dot">.</span></a>
-    <span>UX / UI Design Studio</span>
-  </header>
+    <a class="mark" href="/" aria-label="wutify home">wutify<span class="dot">.</span></a>  </header>
 
   <main class="wrap" id="main">
     <h1 class="rise d1">wutify<span class="dot" aria-hidden="true">.</span></h1>
@@ -272,12 +270,12 @@
       var c = document.getElementById('bg'), ctx = c.getContext('2d');
       var LOOP = 24000, SCALE = 8, w, h;
       // [color, radius (×min side), x-amp, y-amp, x-freq, y-freq, phase, centerX, centerY]
+      // Mostly black: two separate orange glows, plus black "ink" blobs drifting through them.
       var blobs = [
-        ['255,91,46',  .55, .30, .22, 1, 2, 0.0, .72, .45],
-        ['255,120,50', .40, .25, .30, 2, 1, 1.7, .60, .65],
-        ['255,61,31',  .45, .20, .25, 1, 1, 3.1, .85, .30],
-        ['255,110,40',.22, .30, .20, 3, 2, 4.4, .65, .55],
-        ['140,30,8',   .60, .25, .20, 1, 3, 2.2, .40, .80]
+        ['255,91,46', .42, .10, .12, 1, 1, 0.0, .86, .78, .85],
+        ['255,74,28', .30, .08, .10, 1, 2, 2.6, .92, .18, .65],
+        ['11,11,12',  .22, .18, .20, 1, 1, 1.2, .80, .55, .9],
+        ['11,11,12',  .16, .14, .18, 2, 1, 4.0, .88, .40, .9]
       ];
       function size() {
         w = c.width = Math.ceil(innerWidth / SCALE);
@@ -288,14 +286,13 @@
         ctx.globalCompositeOperation = 'source-over';
         ctx.fillStyle = '#0b0b0c';
         ctx.fillRect(0, 0, w, h);
-        ctx.globalCompositeOperation = 'lighter';
         for (var i = 0; i < blobs.length; i++) {
           var b = blobs[i];
           var x = (b[7] + b[2] * Math.sin(b[4] * p + b[6])) * w;
           var y = (b[8] + b[3] * Math.cos(b[5] * p + b[6])) * h;
           var r = b[1] * m * (1 + .12 * Math.sin(2 * p + i));
           var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, 'rgba(' + b[0] + ',.55)');
+          g.addColorStop(0, 'rgba(' + b[0] + ',' + b[9] + ')');
           g.addColorStop(1, 'rgba(' + b[0] + ',0)');
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, w, h);
