@@ -1,6 +1,6 @@
 # wutify
 
-> wutify is an independent UX/UI design studio. Tagline: "What if we built it?" We turn "what if?" ideas into real products: user research, interface design, prototypes and web apps.
+> wutify is a home for independent products and experiments. Tagline: "What if we built it?" Every project starts with that question and ships on its own wutify.com subdomain.
 
 - Main site: https://wutify.com/
-- Projects are published on subdomains of wutify.com (e.g. https://project.wutify.com/).
+- Projects live on subdomains of wutify.com (e.g. https://project.wutify.com/).
